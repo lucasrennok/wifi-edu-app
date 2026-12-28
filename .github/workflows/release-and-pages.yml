@@ -48,13 +48,23 @@ jobs:
           name: wifisec-debug
           path: app/build/outputs/apk/debug/app-debug.apk
 
+      - name: Read app version
+        id: version
+        run: |
+          name=$(sed -n 's/^ *versionName = "\(.*\)"$/\1/p' app/build.gradle.kts)
+          test -n "$name"
+          echo "name=$name" >> "$GITHUB_OUTPUT"
+
+      # Cada execução na main cria uma release nova, com tag própria.
       - name: Publish APK to GitHub Release
         if: github.ref == 'refs/heads/main'
         uses: softprops/action-gh-release@3bb12739c298aeb8a4eeaf626c5b8d85266b0e65 # v2.6.2
         with:
-          tag_name: latest-debug
-          name: Latest Debug APK
+          tag_name: v${{ steps.version.outputs.name }}-build.${{ github.run_number }}
+          target_commitish: ${{ github.sha }}
+          name: WifiSec ${{ steps.version.outputs.name }} (build ${{ github.run_number }})
           files: app/build/outputs/apk/debug/app-debug.apk
+          generate_release_notes: true
           make_latest: true
 
   deploy-pages:
