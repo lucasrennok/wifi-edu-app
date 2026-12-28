@@ -13,5 +13,5 @@ dependencyResolutionManagement {
     }
 }
 
-rootProject.name = "WiFiSecEdu"
+rootProject.name = "WifiSec"
 include(":app")

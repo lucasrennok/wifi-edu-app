@@ -1,4 +1,4 @@
-# WiFiSec Edu
+# WifiSec
 
 Aplicativo Android (Kotlin + Jetpack Compose) educacional sobre segurança
 de redes Wi-Fi, feito para quem estuda cibersegurança.
@@ -62,16 +62,16 @@ completo, acumulado de todas as etapas.
 - Testes unitários para o catálogo de conteúdo didático
 
 ### ✅ Site complementar (GitHub Pages)
-- Site estático em `docs/` com o mesmo conteúdo didático (para estudar
-  pelo PC), link para baixar o APK mais recente via GitHub Releases, e
-  lista de recursos externos
-- Workflow `.github/workflows/deploy-pages.yml` publica o site
-  automaticamente a cada push em `docs/`
+- Site estático em `docs/` com telas do app, teste de força de senha no
+  navegador (mesma conta do `PasswordStrengthAnalyzer`), os nove tópicos
+  da aba "Aprenda", link para baixar o APK e recursos externos
+- Workflow `.github/workflows/release-and-pages.yml` publica o site a cada
+  push na `main`, depois de gerar o APK
 
   **Configuração única necessária no repositório** (não dá para automatizar
   isso via workflow): vá em `Settings → Pages → Build and deployment →
-  Source` e selecione **GitHub Actions**. Depois disso, todo push em
-  `docs/` publica o site sozinho.
+  Source` e selecione **GitHub Actions**. Depois disso, todo push na
+  `main` publica o site sozinho.
 
 ### ✅ Etapa 3
 - **Aba "Mais"** reorganiza a navegação (5 abas no total) e dá acesso a:

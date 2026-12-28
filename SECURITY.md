@@ -1,4 +1,4 @@
-# Segurança do projeto WiFiSec Edu
+# Segurança do projeto WifiSec
 
 Este documento descreve o modelo de ameaça, os dados tratados pelo app e
 as decisões de segurança tomadas no código — tanto para transparência de

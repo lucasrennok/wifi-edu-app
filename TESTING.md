@@ -1,4 +1,4 @@
-# Testes e checklist de qualidade — WiFiSec Edu
+# Testes e checklist de qualidade — WifiSec
 
 ## Automatizados (rodam no CI a cada push/PR)
 

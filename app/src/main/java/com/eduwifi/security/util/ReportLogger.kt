@@ -155,7 +155,7 @@ object ReportLogger {
 
     /** Resumo em texto simples, pronto para compartilhar (Intent.ACTION_SEND). */
     fun reportToShareText(detail: ReportDetail): String = buildString {
-        appendLine("Relatório WiFiSec Edu - ${displayFormat.format(detail.timestamp)}")
+        appendLine("Relatório WifiSec - ${displayFormat.format(detail.timestamp)}")
         appendLine("Redes detectadas: ${detail.networks.size}")
         appendLine()
         detail.networks.forEach { n ->

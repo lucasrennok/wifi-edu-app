@@ -33,7 +33,7 @@ import com.eduwifi.security.ui.screens.ResourcesScreen
 import com.eduwifi.security.ui.screens.ScannerScreen
 import com.eduwifi.security.ui.screens.SettingsScreen
 import com.eduwifi.security.ui.screens.WpsCheckScreen
-import com.eduwifi.security.ui.theme.WifiSecEduTheme
+import com.eduwifi.security.ui.theme.WifiSecTheme
 
 // Rotas "folha" (telas de verdade)
 private const val ROUTE_SCANNER = "scanner"
@@ -65,7 +65,7 @@ class MainActivity : ComponentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         setContent {
-            WifiSecEduTheme {
+            WifiSecTheme {
                 AppRoot()
             }
         }

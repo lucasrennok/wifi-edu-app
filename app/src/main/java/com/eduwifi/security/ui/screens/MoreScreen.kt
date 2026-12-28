@@ -30,7 +30,7 @@ fun MoreScreen(
 
         Spacer(Modifier.height(24.dp))
         Text(
-            "WiFiSec Edu é um projeto educacional de código aberto. Veja o README " +
+            "WifiSec é um projeto educacional de código aberto. Veja o README " +
                 "do repositório para o aviso de uso ético completo.",
             style = MaterialTheme.typography.bodySmall
         )

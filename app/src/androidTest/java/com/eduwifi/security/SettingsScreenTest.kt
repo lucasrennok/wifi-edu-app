@@ -7,7 +7,7 @@ import androidx.compose.ui.test.onNodeWithContentDescription
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performClick
 import com.eduwifi.security.ui.screens.SettingsScreen
-import com.eduwifi.security.ui.theme.WifiSecEduTheme
+import com.eduwifi.security.ui.theme.WifiSecTheme
 import org.junit.Rule
 import org.junit.Test
 
@@ -19,7 +19,7 @@ class SettingsScreenTest {
     @Test
     fun destructiveActionsRequireConfirmation() {
         composeRule.setContent {
-            WifiSecEduTheme {
+            WifiSecTheme {
                 SettingsScreen(onBack = {})
             }
         }
@@ -37,7 +37,7 @@ class SettingsScreenTest {
     fun backButtonInvokesCallback() {
         var backCalled = false
         composeRule.setContent {
-            WifiSecEduTheme {
+            WifiSecTheme {
                 SettingsScreen(onBack = { backCalled = true })
             }
         }
