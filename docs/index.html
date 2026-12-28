@@ -2,284 +2,497 @@
 <html lang="pt-BR">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>WiFiSec Edu — Segurança Wi-Fi na prática (educacional)</title>
-<meta name="description" content="Material didático e app Android de código aberto sobre segurança de redes Wi-Fi, para estudantes de cibersegurança.">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<title>WifiSec: veja a segurança das redes Wi-Fi</title>
+<meta name="description" content="App Android gratuito que mostra a criptografia, o sinal e o canal das redes Wi-Fi ao alcance, testa a força da sua senha e explica como os ataques funcionam.">
+<meta name="theme-color" content="#ffc72c">
+<meta property="og:title" content="WifiSec">
+<meta property="og:description" content="App Android para ver como as redes Wi-Fi à sua volta estão protegidas.">
+<meta property="og:image" content="https://lucasrennok.github.io/wifi-edu-app/img/icone-512.png">
+<link rel="icon" href="img/icone.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="img/icone-512.png">
 <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
+<a class="pular" href="#conteudo">Ir para o conteúdo</a>
 
-<header class="hero">
-  <nav class="navbar">
-    <span class="brand">WiFiSec <span class="accent">Edu</span></span>
-    <div class="nav-links">
-      <a href="#sobre">Sobre</a>
-      <a href="#conceitos">Conceitos</a>
-      <a href="#app">App</a>
+<header class="topo">
+  <div class="barra faixa">
+    <a class="marca" href="./"><img src="img/icone.svg" width="44" height="44" alt="">WifiSec</a>
+    <nav aria-label="Principal">
+      <a href="#app">O app</a>
+      <a href="#senha">Testar senha</a>
+      <a href="#aprender">Aprender</a>
       <a href="#recursos">Recursos</a>
-      <a href="https://github.com/" id="repo-link" target="_blank" rel="noopener">GitHub</a>
-    </div>
-  </nav>
-
-  <div class="hero-content">
-    <h1>Entenda a segurança de redes Wi-Fi<br>de forma séria e responsável</h1>
-    <p class="subtitle">
-      Projeto de código aberto, feito para quem estuda cibersegurança.
-      Explica os principais conceitos e ataques <strong>na teoria</strong>,
-      com um app Android para auditar e analisar <strong>a sua própria rede</strong>.
-    </p>
-    <div class="cta-group">
-      <a class="btn btn-primary" href="https://github.com/" id="download-link" target="_blank" rel="noopener">
-        ⬇ Baixar APK (Releases)
-      </a>
-      <a class="btn btn-secondary" href="#conceitos">Estudar os conceitos</a>
-    </div>
+      <a class="so-largo" href="https://github.com/lucasrennok/wifi-edu-app">GitHub</a>
+    </nav>
   </div>
+
+  <div class="abertura faixa">
+    <div class="chamada">
+      <h1>Quem está protegido no <span class="junto">Wi-Fi</span> à sua volta?</h1>
+      <p class="resumo">O WifiSec é um app Android que lista as redes ao alcance e mostra a criptografia, o sinal e o canal de cada uma. Ele só lê o que os roteadores já anunciam e não ataca nada.</p>
+      <div class="acoes">
+        <a class="botao" href="https://github.com/lucasrennok/wifi-edu-app/releases/latest/download/app-debug.apk">Baixar o APK</a>
+        <a href="#instalar">Como instalar</a>
+        <small>Gratuito, para Android 8 ou mais novo.</small>
+      </div>
+    </div>
+
+    <div class="ficha" id="ficha" aria-live="polite">
+      <h2>Casa Souza</h2>
+      <dl>
+        <dt>Criptografia</dt><dd data-c="cripto" class="baixo-t">WPA2</dd>
+        <dt>Sinal</dt><dd data-c="sinal">-55 dBm, bom</dd>
+        <dt>Canal</dt><dd data-c="canal">6</dd>
+        <dt>WPS</dt><dd data-c="wps" class="alto-t">Ativo</dd>
+        <dt>BSSID</dt><dd data-c="bssid">02:1a:4c:33:0b:9e</dd>
+      </dl>
+      <p class="explica">Risco baixo se a senha for forte, mas o WPS está ativo. Se a rede fosse sua, valeria desligá-lo no roteador.</p>
+      <p><a href="#wps">Por que desligar o WPS</a></p>
+    </div>
+
+    <figure class="grafico">
+      <figcaption>Exemplo com cinco redes inventadas nos canais de 2,4 GHz. Quanto mais alta a curva, mais forte o sinal, em dBm. Toque em uma para ver os detalhes.</figcaption>
+      <svg id="canais" role="group" aria-label="Redes de exemplo por canal e força do sinal"></svg>
+    </figure>
+  </div>
+  <div class="canais"></div>
 </header>
 
-<main>
+<main id="conteudo">
 
-  <section id="aviso" class="banner-warning">
-    <p>
-      <strong>Este projeto não distribui nem contém ferramentas de ataque.</strong>
-      Tudo aqui é conteúdo educacional e ferramentas passivas de auditoria da
-      <em>sua própria</em> rede. Veja a seção <a href="#etica">Uso ético</a>.
-    </p>
+  <section class="secao faixa" id="app">
+    <h2>O que você faz com o app</h2>
+    <p class="intro">Tudo roda no celular. O app não pede permissão de internet, então os dados do scan e as senhas testadas não saem do aparelho sozinhos.</p>
+    <div class="telas">
+      <div>
+        <img src="img/tela-scanner.webp" width="520" height="1066" loading="lazy" alt="Tela Scanner com a lista de redes, cada uma com sinal em dBm, criptografia e canal">
+        <h3>Escanear redes</h3>
+        <p>Veja criptografia, sinal e canal, com alerta nas redes abertas e WEP.</p>
+      </div>
+      <div>
+        <img src="img/tela-wps.webp" width="520" height="1066" loading="lazy" alt="Tela WPS com a rede que anuncia o recurso ligado">
+        <h3>Checar o WPS</h3>
+        <p>Descubra se o seu roteador deixou o WPS ligado. Nenhum PIN é testado.</p>
+      </div>
+      <div>
+        <img src="img/tela-senha.webp" width="520" height="1066" loading="lazy" alt="Tela Senha com a força, a entropia, o tempo estimado de quebra e as sugestões">
+        <h3>Medir a senha</h3>
+        <p>Teste a senha antes de colocar no roteador e veja o que melhorar.</p>
+      </div>
+      <div>
+        <img src="img/tela-aprenda.webp" width="520" height="1066" loading="lazy" alt="Tela Aprenda com o tópico de desautenticação aberto">
+        <h3>Estudar os ataques</h3>
+        <p>Nove tópicos em português, cada um com a parte de como se defender.</p>
+      </div>
+    </div>
+    <p class="intro">Você também pode salvar cada scan como relatório, compartilhar em texto e apagar o histórico quando quiser.</p>
+
+    <div class="instalar" id="instalar">
+      <div>
+        <h3>Como instalar</h3>
+        <p>O app não está na Play Store. O arquivo vem direto do GitHub, onde o código também fica aberto para consulta.</p>
+      </div>
+      <ol>
+        <li><a href="https://github.com/lucasrennok/wifi-edu-app/releases/latest/download/app-debug.apk">Baixe o APK</a> pelo celular e abra o arquivo.</li>
+        <li>Se o Android pedir, permita instalar apps do navegador que você usou.</li>
+        <li>Abra o WifiSec, ligue a localização do celular e conceda a permissão. O Android exige isso para mostrar o nome das redes.</li>
+        <li>Toque no botão de atualizar, na aba Scanner.</li>
+        <li>Para trocar de versão, talvez seja preciso desinstalar a anterior. Isso apaga os relatórios salvos.</li>
+      </ol>
+    </div>
   </section>
 
-  <section id="sobre" class="section">
-    <h2>Sobre o projeto</h2>
-    <p>
-      O <strong>WiFiSec Edu</strong> nasceu para ajudar estudantes de
-      cibersegurança a entender, na teoria e com ferramentas de auditoria
-      passiva, como funcionam os protocolos de segurança de redes Wi-Fi e
-      por que certas configurações são vulneráveis — sem nunca cruzar a
-      linha de uma ferramenta de ataque pronta para uso contra terceiros.
-    </p>
-    <div class="card-grid">
-      <div class="card">
-        <h3>📡 App Android</h3>
-        <p>Scanner de redes, analisador de força de senha, verificação passiva de WPS, configurações e relatórios locais.</p>
+  <section class="senha secao faixa" id="senha">
+    <h2>Sua senha do Wi-Fi aguenta?</h2>
+    <p class="intro">É a mesma conta da aba Senha do app. Ela é feita aqui no seu navegador, e o que você digita não é salvo nem enviado.</p>
+    <label class="rotulo" for="campo-senha">Senha a analisar</label>
+    <div class="campo">
+      <input id="campo-senha" type="password" maxlength="63" autocomplete="off" autocapitalize="none" spellcheck="false">
+      <button id="mostrar" type="button">Mostrar</button>
+    </div>
+    <div class="medida">
+      <output id="forca" for="campo-senha">Digite para ver a força</output>
+      <div class="regua" aria-hidden="true"><i></i></div>
+      <div class="marcas" aria-hidden="true"><span>Muito fraca</span><span>Fraca</span><span>Moderada</span><span>Forte</span><span>Muito forte</span></div>
+    </div>
+    <div class="resultado">
+      <div>
+        <h3>Tempo estimado para adivinhar</h3>
+        <table>
+          <tbody>
+            <tr><th scope="row">Direto no roteador, 1 tentativa por segundo</th><td data-tempo>–</td></tr>
+            <tr><th scope="row">Com uma placa de vídeo, 10 bilhões por segundo</th><td data-tempo>–</td></tr>
+            <tr><th scope="row">Com várias placas, 1 trilhão por segundo</th><td data-tempo>–</td></tr>
+          </tbody>
+        </table>
       </div>
-      <div class="card">
-        <h3>📚 Conteúdo didático</h3>
-        <p>Explicações detalhadas sobre WPA/WPA2/WPA3, WPS, deauth, MAC spoofing, handshake e wordlists.</p>
+      <div>
+        <h3>O que melhorar</h3>
+        <ul id="dicas"><li>As sugestões aparecem aqui conforme você digita.</li></ul>
       </div>
-      <div class="card">
-        <h3>🧭 Caminho de estudo</h3>
-        <p>Links para laboratórios legítimos (TryHackMe, HackTheBox) e certificações da área.</p>
+    </div>
+    <p class="nota">É uma estimativa de ordem de grandeza para senhas aleatórias. Nomes, datas e palavras comuns caem bem antes, porque estão nas listas de senhas vazadas.</p>
+  </section>
+
+  <section class="secao faixa wps">
+    <div>
+      <h2>Por que o PIN do WPS é fraco</h2>
+      <p class="intro">O WPS troca a senha do Wi-Fi por um PIN de oito dígitos. Parecem 100 milhões de combinações, mas o roteador confirma cada metade separadamente, e o último dígito é calculado a partir dos outros.</p>
+      <p>O jeito mais simples de resolver é desligar o WPS no roteador. <a href="#wps">Leia o tópico completo</a>.</p>
+    </div>
+    <div class="pin">
+      <div><b aria-hidden="true"><span>1</span><span>2</span><span>3</span><span>4</span></b><p><strong>10.000</strong>combinações na primeira metade</p></div>
+      <div><b aria-hidden="true"><span>5</span><span>6</span><span>7</span></b><p><strong>1.000</strong>na segunda</p></div>
+      <div class="fixo"><b aria-hidden="true"><span>0</span></b><p>vem dos outros</p></div>
+      <p class="conta">No pior caso, 11.000 tentativas em vez de 100 milhões.</p>
+    </div>
+  </section>
+
+  <section class="secao faixa" id="aprender">
+    <h2>Como os ataques funcionam e como se defender</h2>
+    <p class="intro">São os mesmos nove tópicos da aba Aprenda, para ler com calma no computador.</p>
+    <div class="topicos">
+      <details id="deauth">
+        <summary><h3>Desautenticação (Deauth) e DoS</h3><span>Como e por que um dispositivo pode ser forçado a desconectar de uma rede</span></summary>
+        <div class="corpo">
+          <div>
+            <section>
+              <h4>O que é</h4>
+              <p>No padrão 802.11 (Wi-Fi), existem três tipos de quadros: de dados, de controle e de gerenciamento. O quadro de “deauthentication” é um quadro de gerenciamento que diz a um dispositivo “você não está mais autenticado nesta rede, desconecte”. Esse recurso existe legitimamente para o próprio roteador encerrar sessões (por exemplo, ao reiniciar).</p>
+            </section>
+            <section>
+              <h4>Por que é um problema</h4>
+              <p>Nas versões originais do 802.11, esses quadros de gerenciamento não eram autenticados nem criptografados. Isso significa que, tecnicamente, qualquer transmissor dentro do alcance de rádio poderia forjar um quadro de deauth alegando vir do roteador ou do cliente, derrubando a conexão de terceiros sem precisar da senha da rede – um ataque de negação de serviço (DoS), não uma invasão.</p>
+            </section>
+            <section>
+              <h4>Para que isso é usado na prática (bom e mau uso)</h4>
+              <p>Pesquisadores de segurança usam esse conhecimento para testar a resiliência de uma rede e demonstrar a importância do 802.11w. De forma maliciosa, é usado para forçar a reconexão de um dispositivo e assim capturar o handshake de autenticação (ver o tópico “Handshake e parsing”), ou simplesmente para incomodar/sabotar uma rede.</p>
+            </section>
+            <section>
+              <h4>Como isso foi corrigido</h4>
+              <p>O padrão 802.11w (Management Frame Protection) assina criptograficamente os quadros de gerenciamento, incluindo o de deauth, tornando a falsificação detectável/inválida. O WPA3 exige 802.11w; em redes WPA2 ele costuma ser opcional, então nem todo roteador antigo está protegido mesmo que suporte a função.</p>
+            </section>
+          </div>
+          <aside class="defesa">
+            <h4>Como se defender</h4>
+            <ul>
+              <li>Use WPA3 quando o roteador e os dispositivos suportarem.</li>
+              <li>Se estiver em WPA2, verifique se há opção de ativar “802.11w” / “Protected Management Frames” nas configurações do roteador.</li>
+              <li>Mantenha o firmware do roteador atualizado.</li>
+              <li>Desconexões repentinas e repetidas em uma rede específica são um sinal para investigar, não necessariamente um ataque.</li>
+            </ul>
+          </aside>
+        </div>
+      </details>
+      <details id="mac_spoofing">
+        <summary><h3>MAC Spoofing (falsificação de endereço MAC)</h3><span>Por que o endereço MAC não é uma identidade confiável</span></summary>
+        <div class="corpo">
+          <div>
+            <section>
+              <h4>O que é um endereço MAC</h4>
+              <p>Cada interface de rede tem um endereço MAC (Media Access Control) de 48 bits, teoricamente único, gravado de fábrica. Ele é usado na camada de enlace para identificar dispositivos dentro de uma rede local.</p>
+            </section>
+            <section>
+              <h4>Por que pode ser falsificado</h4>
+              <p>Diferente de um número de série gravado em hardware de forma imutável, o endereço MAC usado pelo sistema operacional é apenas um valor configurável em software na maioria das placas de rede. Trocar esse valor (“spoofing”) é tecnicamente simples e, inclusive, é um recurso legítimo oferecido por sistemas operacionais modernos para proteger a privacidade do usuário ao se conectar em redes públicas (MAC aleatório por rede).</p>
+            </section>
+            <section>
+              <h4>Uso malicioso</h4>
+              <p>Se um roteador usa filtro de MAC (uma lista de endereços permitidos) como única camada de segurança, um atacante que descubra um MAC autorizado – simplesmente observando o tráfego da rede, já que o MAC trafega sem criptografia mesmo em redes WPA2 – pode falsificar esse endereço para contornar o filtro.</p>
+            </section>
+          </div>
+          <aside class="defesa">
+            <h4>Como se defender</h4>
+            <ul>
+              <li>Nunca use filtro de MAC como única proteção da rede – trate-o como uma camada extra, não a principal.</li>
+              <li>A criptografia (WPA2/WPA3 com senha forte) é a proteção real; o filtro de MAC é só obscuridade.</li>
+              <li>Monitore dispositivos conectados periodicamente pelo app do roteador ou um scanner de rede.</li>
+            </ul>
+          </aside>
+        </div>
+      </details>
+      <details id="wps">
+        <summary><h3>WPS: PINs padrão, PIN nulo e ataques online/offline</h3><span>Por que o Wi-Fi Protected Setup é considerado uma falha de design</span></summary>
+        <div class="corpo">
+          <div>
+            <section>
+              <h4>O que é o WPS</h4>
+              <p>O WPS foi criado para facilitar a conexão de dispositivos sem digitar a senha completa: basta inserir um PIN numérico de 8 dígitos (ou apertar um botão físico no roteador – o modo “push-button”, que não tem essa falha).</p>
+            </section>
+            <section>
+              <h4>A falha estrutural do PIN</h4>
+              <p>No modo PIN, o protocolo original confirma a primeira metade (4 dígitos) e a segunda metade (os últimos 3 dígitos, já que o 8º é um checksum) de forma separada, cada uma com sua própria mensagem de confirmação. Isso reduz o espaço de busca de 10<sup>8</sup> combinações para, na prática, 10<sup>4</sup> + 10<sup>3</sup> tentativas no pior caso – uma diferença enorme, documentada publicamente desde 2011 (pesquisa de Stefan Viehböck).</p>
+            </section>
+            <section>
+              <h4>Ataque “online” (tentativa direta contra o roteador)</h4>
+              <p>Consiste em testar PINs diretamente contra o roteador, um de cada vez, explorando a falha acima. É chamado de “online” porque cada tentativa depende de uma resposta em tempo real do roteador. A maioria dos roteadores modernos se defende com “lockout”: após algumas tentativas (tipicamente 3), bloqueia novas tentativas de WPS por um tempo.</p>
+            </section>
+            <section>
+              <h4>Ataque “offline” (ex: Pixie Dust)</h4>
+              <p>Alguns roteadores com firmware antigo geram os números aleatórios (nonces) do protocolo WPS de forma previsível (baixa entropia). Nesses casos, basta capturar uma única troca de mensagens WPS e calcular o PIN matematicamente offline, sem precisar continuar interagindo com o roteador – e por isso não é bloqueado pelo lockout. Isso ficou conhecido como ataque “Pixie Dust” (2014) e só afeta implementações com essa falha de geração aleatória, não o protocolo WPS como um todo.</p>
+            </section>
+            <section>
+              <h4>PINs padrão de fábrica</h4>
+              <p>Pesquisadores identificaram que vários fabricantes geravam o PIN padrão a partir de um algoritmo previsível aplicado ao endereço MAC do próprio roteador (documentado publicamente). Um roteador que nunca teve o PIN alterado manualmente pode ter seu PIN “adivinhado” apenas calculando a partir do MAC, sem nenhuma tentativa de força bruta.</p>
+            </section>
+            <section>
+              <h4>PIN nulo / vazio</h4>
+              <p>Uma falha de implementação (não do protocolo) encontrada em alguns firmwares antigos aceitava um PIN vazio como válido para autenticação WPS, um bug de validação básico que foi corrigido em atualizações posteriores dos fabricantes afetados.</p>
+            </section>
+          </div>
+          <aside class="defesa">
+            <h4>Como se defender</h4>
+            <ul>
+              <li>A recomendação mais simples e eficaz: desative o WPS inteiramente nas configurações do roteador.</li>
+              <li>Se precisar do WPS, prefira o modo “push-button” (botão físico) ao invés do modo PIN.</li>
+              <li>Atualize o firmware do roteador – fabricantes já corrigiram boa parte das falhas de entropia conhecidas.</li>
+              <li>Troque o PIN padrão se o roteador permitir e não desativar o WPS.</li>
+            </ul>
+          </aside>
+        </div>
+      </details>
+      <details id="bruteforce">
+        <summary><h3>Força bruta e ataques de dicionário</h3><span>Por que o comprimento e a aleatoriedade da senha importam mais que a “complexidade”</span></summary>
+        <div class="corpo">
+          <div>
+            <section>
+              <h4>Força bruta pura</h4>
+              <p>Testa sistematicamente todas as combinações possíveis de caracteres até encontrar a senha correta. O tempo necessário cresce exponencialmente com o comprimento da senha e o tamanho do alfabeto usado (minúsculas, maiúsculas, números, símbolos) – é por isso que o Analisador de Senha deste app mostra a “entropia” em bits como métrica principal.</p>
+            </section>
+            <section>
+              <h4>Ataque de dicionário</h4>
+              <p>Em vez de tentar tudo, usa listas de senhas reais já vazadas em outros incidentes (wordlists), porque pessoas tendem a reutilizar padrões previsíveis (nomes, datas, “123456”, nome do provedor de internet). É muito mais rápido que força bruta pura justamente porque explora o comportamento humano, não a matemática da senha.</p>
+            </section>
+            <section>
+              <h4>Wordlists e como se integram a um ataque</h4>
+              <p>Uma wordlist é só um arquivo de texto com uma senha candidata por linha. Ferramentas de auditoria testam cada linha contra o alvo (online) ou contra um hash capturado (offline). Wordlists conhecidas publicamente incluem listas de senhas vazadas em incidentes de segurança já tornados públicos (ex: rockyou.txt) e coleções como o SecLists, mantidas pela comunidade de segurança para fins de teste. Ferramentas também aplicam “regras de mutação” (mangling rules) sobre uma wordlist base – por exemplo, trocar letras por números parecidos (leetspeak: “senha” → “s3nh4”) ou adicionar um ano no final – para cobrir variações comuns sem precisar de uma lista maior.</p>
+            </section>
+            <section>
+              <h4>Online vs. offline</h4>
+              <p>Um ataque “online” testa senhas diretamente contra o serviço alvo (ex: tela de login do roteador), limitado pela velocidade de resposta e por eventuais bloqueios de tentativa. Um ataque “offline” testa senhas contra um hash ou handshake já capturado, sem depender do alvo responder – por isso pode ser muito mais rápido (limitado só pelo hardware do atacante) e não é detectado pela rede alvo.</p>
+            </section>
+          </div>
+          <aside class="defesa">
+            <h4>Como se defender</h4>
+            <ul>
+              <li>Use senhas longas (16+ caracteres) e geradas aleatoriamente, não memoráveis.</li>
+              <li>Nunca reutilize a senha do Wi-Fi em outros serviços.</li>
+              <li>Evite palavras de dicionário, nomes, datas e sequências óbvias.</li>
+              <li>Use o Analisador de Senha deste app para checar a entropia antes de definir a senha do seu roteador.</li>
+            </ul>
+          </aside>
+        </div>
+      </details>
+      <details id="handshake">
+        <summary><h3>Handshake de 4 vias e parsing</h3><span>Como cliente e roteador provam que conhecem a senha, sem transmiti-la</span></summary>
+        <div class="corpo">
+          <div>
+            <section>
+              <h4>O que o handshake prova</h4>
+              <p>Ao se conectar a uma rede WPA/WPA2, cliente e roteador trocam 4 mensagens (o “4-way handshake”) para derivar uma chave de sessão a partir da senha da rede (PSK) – sem nunca transmitir a senha em si pelo ar.</p>
+            </section>
+            <section>
+              <h4>As 4 mensagens, resumidamente</h4>
+              <p>1) O roteador envia um número aleatório (ANonce). 2) O cliente gera seu próprio número aleatório (SNonce), calcula a chave temporária (PTK) combinando PSK + ANonce + SNonce + os endereços MAC de ambos, e envia o SNonce de volta junto com um código de integridade (MIC) calculado com a PTK. 3) O roteador, que agora também consegue calcular a PTK, confirma e instala a chave. 4) O cliente confirma a instalação.</p>
+            </section>
+            <section>
+              <h4>O que uma ferramenta de auditoria faz com isso</h4>
+              <p>Ferramentas como o aircrack-ng capturam esses 4 pacotes (o “parsing” é simplesmente extrair ANonce, SNonce, MIC e os endereços MAC desses pacotes) e depois tentam, offline, recalcular a PTK e o MIC para cada senha candidata de uma wordlist. Quando o MIC calculado bate com o MIC capturado, a senha candidata está correta. Isso é possível porque capturar o handshake não exige estar “conectado” à rede, só estar ouvindo o tráfego no momento em que um dispositivo se associa (por isso um deauth é às vezes combinado com essa técnica: forçar uma reconexão para capturar o handshake de novo).</p>
+            </section>
+            <section>
+              <h4>Por que a força da senha ainda importa</h4>
+              <p>O protocolo em si (o cálculo matemático do handshake) é considerado seguro; o que determina se o ataque offline tem sucesso é unicamente se a senha testada está na wordlist do atacante ou é curta o suficiente para força bruta. WPA3 (com SAE) resolve esse ponto ao tornar o processo resistente a esse tipo de ataque offline mesmo com senhas mais fracas.</p>
+            </section>
+          </div>
+          <aside class="defesa">
+            <h4>Como se defender</h4>
+            <ul>
+              <li>Use WPA3-SAE quando disponível – foi desenhado especificamente para resistir a esse tipo de ataque offline.</li>
+              <li>Em WPA2, uma senha com entropia alta (ver Analisador de Senha) é sua principal defesa.</li>
+              <li>Desconfie de quedas de conexão inesperadas e repetidas – pode indicar tentativa de forçar reconexão.</li>
+            </ul>
+          </aside>
+        </div>
+      </details>
+      <details id="evil_twin">
+        <summary><h3>Evil Twin / ponto de acesso falso (Rogue AP)</h3><span>Como um roteador falso pode se passar por uma rede legítima</span></summary>
+        <div class="corpo">
+          <div>
+            <section>
+              <h4>O que é</h4>
+              <p>Um “Evil Twin” é um ponto de acesso Wi-Fi criado por um atacante usando o mesmo nome (SSID) de uma rede legítima e confiável – por exemplo, o Wi-Fi de um aeroporto, café ou hotel. Dispositivos próximos, ou pessoas escolhendo manualmente a rede na lista, podem se conectar a ele pensando ser a rede real.</p>
+            </section>
+            <section>
+              <h4>Por que funciona</h4>
+              <p>O protocolo Wi-Fi não garante que um SSID pertence a um único dono: qualquer roteador pode anunciar o nome que quiser. Em redes abertas (sem senha), que são a maioria das redes públicas, não há nenhuma verificação criptográfica de que o ponto de acesso é “o de verdade”. Muitos dispositivos também reconectam automaticamente a SSIDs já conhecidos, o que o atacante explora replicando o nome de uma rede que a vítima já usou antes.</p>
+            </section>
+            <section>
+              <h4>O que o atacante ganha</h4>
+              <p>Uma vez que o tráfego passa pelo ponto de acesso falso, o atacante pode inspecionar conexões não criptografadas, redirecionar para páginas de login falsas (ver o tópico “Phishing em portais cativos”) ou tentar ataques adicionais de MITM contra o tráfego que não usa HTTPS/TLS de ponta a ponta.</p>
+            </section>
+          </div>
+          <aside class="defesa">
+            <h4>Como se defender</h4>
+            <ul>
+              <li>Desative a reconexão automática a redes Wi-Fi abertas conhecidas nas configurações do celular.</li>
+              <li>Prefira sempre HTTPS – verifique o cadeado do navegador; isso protege o conteúdo mesmo numa rede comprometida.</li>
+              <li>Use uma VPN confiável em redes públicas (ver tópico “VPN e DNS seguro”).</li>
+              <li>Se um SSID familiar aparecer sem senha onde antes pedia senha, ou duplicado na lista, desconfie.</li>
+            </ul>
+          </aside>
+        </div>
+      </details>
+      <details id="krack">
+        <summary><h3>KRACK (Key Reinstallation Attack)</h3><span>Uma falha de 2017 no próprio protocolo WPA2, já corrigida</span></summary>
+        <div class="corpo">
+          <div>
+            <section>
+              <h4>O que é</h4>
+              <p>KRACK (2017, pesquisa de Mathy Vanhoef) explorou uma falha na forma como o 4-way handshake do WPA2 era implementado: um atacante posicionado entre cliente e roteador podia manipular a retransmissão da terceira mensagem do handshake para forçar o dispositivo a reinstalar uma chave de criptografia já usada, com um contador de nonce reiniciado – quebrando a garantia de que cada pacote usa uma chave única.</p>
+            </section>
+            <section>
+              <h4>Por que foi grave</h4>
+              <p>Diferente de um ataque de senha, o KRACK não precisava da senha da rede: explorava o protocolo em si, afetando praticamente todo dispositivo com WPA2 na época (clientes, não só roteadores). Isso permitia, em certas condições, decifrar ou injetar pacotes na comunicação.</p>
+            </section>
+            <section>
+              <h4>Status atual</h4>
+              <p>Foi corrigido via atualizações de software/firmware em praticamente todos os sistemas operacionais e fabricantes de roteador logo após a divulgação responsável da falha. O WPA3 foi desenhado considerando essa classe de problema e é estruturalmente mais resistente. Hoje o KRACK serve principalmente como exemplo didático de por que manter tudo atualizado importa mesmo quando a senha da rede é forte.</p>
+            </section>
+          </div>
+          <aside class="defesa">
+            <h4>Como se defender</h4>
+            <ul>
+              <li>Mantenha o sistema operacional de todos os seus dispositivos atualizado, não só o roteador.</li>
+              <li>Atualize o firmware do roteador regularmente – a maioria dos fabricantes já corrigiu isso há anos.</li>
+              <li>Prefira WPA3 quando disponível, desenhado para evitar essa classe de falha.</li>
+            </ul>
+          </aside>
+        </div>
+      </details>
+      <details id="captive_portal_phishing">
+        <summary><h3>Phishing em portais cativos / redes públicas</h3><span>Como páginas de login falsas de Wi-Fi público enganam pessoas</span></summary>
+        <div class="corpo">
+          <div>
+            <section>
+              <h4>O que é um portal cativo</h4>
+              <p>Muitas redes Wi-Fi públicas legítimas (hotéis, aeroportos, cafés) redirecionam o primeiro acesso a uma página de login ou termos de uso antes de liberar a internet – isso é chamado de “portal cativo” e é uma prática normal e esperada.</p>
+            </section>
+            <section>
+              <h4>Como isso é abusado</h4>
+              <p>Um atacante pode copiar o visual desse portal cativo (ou de uma rede social, e-mail corporativo etc.) e hospedá-lo numa rede Evil Twin, pedindo credenciais, dados de cartão “para verificação de identidade”, ou instalando um certificado/perfil malicioso no dispositivo sob o pretexto de “liberar o acesso”. É um ataque de engenharia social que usa a familiaridade com portais cativos legítimos a seu favor.</p>
+            </section>
+            <section>
+              <h4>Sinais de alerta</h4>
+              <p>Pedido de senha de e-mail/rede social (portais cativos legítimos nunca pedem isso), solicitação de dados de pagamento para “Wi-Fi grátis”, certificado ou perfil de configuração para instalar, ou URL da página de login que não bate com o nome do estabelecimento.</p>
+            </section>
+          </div>
+          <aside class="defesa">
+            <h4>Como se defender</h4>
+            <ul>
+              <li>Nunca digite a senha de e-mail, rede social ou banco numa página de login de Wi-Fi público.</li>
+              <li>Desconfie de qualquer portal cativo pedindo dados de cartão de crédito.</li>
+              <li>Nunca instale um certificado ou perfil de configuração sugerido por uma rede Wi-Fi pública.</li>
+              <li>Prefira usar dados móveis ou uma VPN confiável em vez de confiar cegamente em Wi-Fi público.</li>
+            </ul>
+          </aside>
+        </div>
+      </details>
+      <details id="vpn_secure_dns">
+        <summary><h3>VPN e DNS seguro (defesa, não ataque)</h3><span>Como proteger seu tráfego mesmo numa rede Wi-Fi não confiável</span></summary>
+        <div class="corpo">
+          <div>
+            <section>
+              <h4>O que uma VPN realmente protege</h4>
+              <p>Uma VPN (rede privada virtual) cria um túnel criptografado entre seu dispositivo e um servidor remoto. Isso significa que, mesmo numa rede Wi-Fi maliciosa (incluindo um Evil Twin), quem estiver observando o tráfego local vê apenas dados criptografados indo para o servidor da VPN – não o conteúdo real do que você acessa.</p>
+            </section>
+            <section>
+              <h4>O que uma VPN não protege</h4>
+              <p>Uma VPN não torna um site inseguro (HTTP, sem TLS) seguro magicamente – ela só protege o trecho entre você e o servidor da VPN; depois disso, a conexão segue as mesmas regras de sempre. Também não protege contra você mesmo fornecer sua senha a um site de phishing, nem contra malware já instalado no dispositivo.</p>
+            </section>
+            <section>
+              <h4>DNS seguro (DoH/DoT)</h4>
+              <p>Por padrão, consultas DNS (que traduzem nomes de site para endereços IP) costumam viajar sem criptografia, revelando quais sites você está acessando para qualquer um na mesma rede local. DNS sobre HTTPS (DoH) ou DNS sobre TLS (DoT) criptografam essas consultas, fechando essa fonte específica de vazamento de metadados – a maioria dos navegadores e sistemas operacionais modernos já oferece isso nas configurações.</p>
+            </section>
+          </div>
+          <aside class="defesa">
+            <h4>Como se defender</h4>
+            <ul>
+              <li>Use uma VPN de um provedor confiável e com política de privacidade clara em redes públicas.</li>
+              <li>Ative DNS sobre HTTPS/TLS nas configurações do navegador ou do sistema, se disponível.</li>
+              <li>Lembre-se: VPN + HTTPS é a combinação, não um substituto do outro.</li>
+              <li>Desconfie de VPNs “grátis” sem modelo de negócio claro – seus dados podem ser o produto.</li>
+            </ul>
+          </aside>
+        </div>
+      </details>
+    </div>
+
+    <div class="protocolos" id="protocolos">
+      <h3>Qual protocolo a sua rede usa?</h3>
+      <div class="rolagem" tabindex="0" role="region" aria-label="Tabela de protocolos">
+        <table>
+          <thead><tr><th scope="col">Protocolo</th><th scope="col">Ano</th><th scope="col">Situação</th></tr></thead>
+          <tbody>
+            <tr><td>WPA3</td><td>2018</td><td class="baixo-t">Atual. A troca de chaves (SAE) resiste a ataques offline.</td></tr>
+            <tr><td>WPA2</td><td>2004</td><td class="baixo-t">Seguro se a senha for forte e a cifra for AES.</td></tr>
+            <tr><td>WPA</td><td>2003</td><td class="medio-t">Obsoleto, substituído pelo WPA2.</td></tr>
+            <tr><td>WEP</td><td>1997</td><td class="alto-t">Quebrado. Não use.</td></tr>
+          </tbody>
+        </table>
       </div>
     </div>
   </section>
 
-  <section id="conceitos" class="section alt">
-    <h2>Conceitos fundamentais</h2>
-
-    <article class="concept">
-      <h3>Protocolos de criptografia Wi-Fi</h3>
-      <table class="concept-table">
-        <thead><tr><th>Protocolo</th><th>Ano aprox.</th><th>Situação atual</th></tr></thead>
-        <tbody>
-          <tr><td>WEP</td><td>1997</td><td>Quebrado — não deve ser usado</td></tr>
-          <tr><td>WPA</td><td>2003</td><td>Obsoleto, substituído pelo WPA2</td></tr>
-          <tr><td>WPA2</td><td>2004</td><td>Seguro se a senha for forte (chave pré-compartilhada + AES)</td></tr>
-          <tr><td>WPA3</td><td>2018</td><td>Atual — troca de chaves resistente a ataques offline (SAE)</td></tr>
-        </tbody>
-      </table>
-      <p>
-        A diferença prática entre WPA2 e versões anteriores está em como a
-        chave é derivada durante o "handshake" (aperto de mão) entre
-        dispositivo e roteador — e é justamente essa troca que ferramentas
-        de auditoria de rede capturam para avaliar a robustez da senha
-        offline, sem precisar continuar conectadas à rede.
-      </p>
-    </article>
-
-    <article class="concept" id="wps-concept">
-      <h3>Por que o WPS é estruturalmente fraco</h3>
-      <p>
-        O WPS (Wi-Fi Protected Setup) foi criado para simplificar a conexão
-        via um PIN numérico de 8 dígitos. O problema é de design: o
-        protocolo valida a primeira e a segunda metade do PIN
-        separadamente, o que reduz drasticamente o espaço de busca
-        comparado a um PIN de 8 dígitos validado de uma vez — é um erro
-        clássico de implementação citado em praticamente todo material de
-        segurança sobre o tema.
-      </p>
-      <ul>
-        <li><strong>PINs padrão de fábrica:</strong> muitos fabricantes geram o PIN a partir do endereço MAC do roteador com algoritmos conhecidos e documentados publicamente, o que torna esses aparelhos previsíveis se não forem reconfigurados.</li>
-        <li><strong>PIN nulo / vazio:</strong> alguns roteadores aceitam (ou aceitavam, em firmwares antigos) um PIN vazio como válido, uma falha de implementação grave.</li>
-        <li><strong>Mitigação:</strong> a maioria dos roteadores modernos desativa o WPS por padrão ou implementa bloqueio temporário após tentativas repetidas (lockout).</li>
-      </ul>
-    </article>
-
-    <article class="concept" id="deauth-concept">
-      <h3>Ataque de desautenticação (deauth)</h3>
-      <p>
-        No padrão 802.11 original, os quadros de gerenciamento (incluindo o
-        de "deauthentication") não eram autenticados — qualquer dispositivo
-        podia enviar um quadro dizendo "desconecte-se" se soubesse o
-        endereço MAC do roteador e do cliente, derrubando a conexão
-        (negação de serviço). O 802.11w (Protected Management Frames),
-        hoje obrigatório em WPA3, corrige essa falha ao assinar
-        criptograficamente esses quadros.
-      </p>
-      <p>
-        Isso ilustra por que manter o firmware do roteador atualizado e
-        usar WPA3 quando disponível reduz a superfície de ataque.
-      </p>
-    </article>
-
-    <article class="concept" id="mitm-concept">
-      <h3>MITM (Man-in-the-Middle) e spoofing</h3>
-      <p>
-        Um ataque MITM ocorre quando um terceiro se posiciona entre dois
-        pontos de uma comunicação (ex: seu dispositivo e o roteador) e
-        intercepta ou altera o tráfego. Isso costuma depender de técnicas
-        como spoofing de ARP ou de MAC para enganar a rede local sobre
-        "quem é quem". A defesa prática inclui usar HTTPS/TLS de ponta a
-        ponta (que torna o conteúdo interceptado ilegível), VPN em redes
-        públicas, e DNS seguro.
-      </p>
-    </article>
-
-    <article class="concept" id="bruteforce-concept">
-      <h3>Força bruta, dicionários e wordlists</h3>
-      <p>
-        Um ataque de força bruta tenta sistematicamente combinações de
-        senha até encontrar a correta; um ataque de dicionário usa listas
-        de senhas reais vazadas ou comuns (wordlists) em vez de tentar
-        tudo, porque pessoas reais reutilizam padrões previsíveis. É por
-        isso que senhas longas, aleatórias e exclusivas de cada serviço
-        são muito mais resistentes do que senhas "complexas" mas curtas ou
-        baseadas em palavras do dicionário.
-      </p>
-    </article>
-
-    <article class="concept" id="handshake-concept">
-      <h3>Captura e parsing de handshake</h3>
-      <p>
-        O "4-way handshake" do WPA/WPA2 é a troca de mensagens em que
-        cliente e roteador provam que ambos conhecem a senha da rede, sem
-        transmiti-la diretamente. Ferramentas de auditoria capturam esses
-        quatro pacotes e os analisam (parsing) para depois testar senhas
-        candidatas offline contra o hash derivado — por isso a robustez da
-        sua senha (e não só do protocolo) é o que determina a segurança
-        real da rede.
-      </p>
-    </article>
-
-    <article class="concept" id="evil-twin-concept">
-      <h3>Evil Twin / ponto de acesso falso</h3>
-      <p>
-        Um "Evil Twin" é um roteador malicioso configurado com o mesmo
-        SSID de uma rede legítima e confiável (ex: o Wi-Fi de um
-        aeroporto ou café). O protocolo Wi-Fi não garante que um nome de
-        rede pertence a um único dono, e dispositivos costumam reconectar
-        automaticamente a SSIDs já conhecidos — o que o atacante explora.
-        Uma vez conectada à rede falsa, a vítima pode ter seu tráfego
-        inspecionado ou ser redirecionada a páginas de login falsas.
-      </p>
-    </article>
-
-    <article class="concept" id="krack-concept">
-      <h3>KRACK: a falha de 2017 no próprio WPA2</h3>
-      <p>
-        O KRACK (Key Reinstallation Attack), divulgado em 2017 pelo
-        pesquisador Mathy Vanhoef, explorou uma falha na implementação do
-        4-way handshake que permitia forçar a reinstalação de uma chave
-        já usada, com o contador de nonce reiniciado — quebrando a
-        garantia de que cada pacote usa uma chave única, sem precisar da
-        senha da rede. Já foi corrigido via atualizações de firmware e
-        sistema operacional na grande maioria dos dispositivos, e é hoje
-        um exemplo didático clássico de por que manter tudo atualizado
-        importa mesmo com uma senha forte.
-      </p>
-    </article>
-
-    <article class="concept" id="captive-portal-concept">
-      <h3>Phishing em portais cativos de Wi-Fi público</h3>
-      <p>
-        Portais cativos (a tela de login que redes públicas legítimas
-        mostram antes de liberar a internet) são normais — o problema é
-        quando um atacante clona esse visual numa rede falsa e pede
-        credenciais de e-mail, redes sociais ou dados de cartão "para
-        liberar o acesso". Um portal cativo legítimo nunca pede a senha
-        da sua conta de e-mail ou de rede social, nem dados de pagamento
-        para Wi-Fi "grátis".
-      </p>
-    </article>
-
-    <article class="concept" id="vpn-dns-concept">
-      <h3>VPN e DNS seguro — defesa, não ataque</h3>
-      <p>
-        Uma VPN cria um túnel criptografado entre seu dispositivo e um
-        servidor remoto: mesmo numa rede comprometida, quem observa o
-        tráfego local vê só dados cifrados. Ela não torna um site HTTP
-        (sem TLS) seguro magicamente, nem protege contra você mesmo
-        digitar sua senha num site de phishing. DNS sobre HTTPS/TLS
-        (DoH/DoT) complementa isso criptografando as consultas que
-        traduzem nomes de sites em endereços IP, fechando uma fonte comum
-        de vazamento de metadados sobre o que você acessa.
-      </p>
-    </article>
-  </section>
-
-  <section id="app" class="section">
-    <h2>O app (para o celular)</h2>
-    <div class="card-grid">
-      <div class="card">
-        <h3>Scanner Wi-Fi</h3>
-        <p>Lista redes ao alcance com criptografia, sinal e canal — leitura passiva, sem interação com as redes.</p>
+  <section class="limites secao faixa" id="etica">
+    <h2>O app lê, não ataca</h2>
+    <div class="colunas">
+      <div>
+        <h3>O que ele faz</h3>
+        <ul>
+          <li>Lê os anúncios públicos que o rádio do celular já recebe.</li>
+          <li>Pede ao Android para refazer o scan.</li>
+          <li>Calcula a força da senha que você digitou, só na memória.</li>
+          <li>Guarda relatórios no armazenamento privado do app, quando você manda salvar.</li>
+        </ul>
       </div>
-      <div class="card">
-        <h3>Analisador de senha</h3>
-        <p>Teste a força da senha do seu próprio roteador: entropia e tempo estimado de quebra por cenário.</p>
-      </div>
-      <div class="card">
-        <h3>Verificação de WPS</h3>
-        <p>Detecta se o WPS está anunciado como ativo nas redes visíveis — sem tentar nenhum PIN.</p>
-      </div>
-      <div class="card">
-        <h3>Relatórios e configurações</h3>
-        <p>Histórico local de scans, com opção de limpar cache, logs e dados antigos a qualquer momento.</p>
+      <div>
+        <h3>O que ele nunca faz</h3>
+        <ul>
+          <li>Derrubar dispositivos de uma rede.</li>
+          <li>Testar PIN de WPS ou senha em um roteador.</li>
+          <li>Capturar ou quebrar handshakes.</li>
+          <li>Falsificar endereço MAC.</li>
+          <li>Pedir root ou enviar dados para um servidor.</li>
+        </ul>
       </div>
     </div>
-    <p class="center">
-      <a class="btn btn-primary" href="https://github.com/" id="download-link-2" target="_blank" rel="noopener">⬇ Baixar o APK mais recente</a>
-    </p>
+    <p class="aviso">Este material é para estudo e para auditar redes suas ou com autorização explícita do responsável. Usar essas técnicas em redes de terceiros pode ser crime. No Brasil, veja a Lei 12.737/2012 e o art. 154-A do Código Penal.</p>
   </section>
 
-  <section id="recursos" class="section alt">
-    <h2>Recursos para continuar estudando</h2>
-    <ul class="resource-list">
-      <li><a href="https://tryhackme.com/" target="_blank" rel="noopener">TryHackMe</a> — labs guiados de segurança ofensiva e defensiva, incluindo redes.</li>
-      <li><a href="https://www.hackthebox.com/" target="_blank" rel="noopener">Hack The Box</a> — laboratórios práticos de pentest em ambiente legal e isolado.</li>
-      <li><a href="https://www.aircrack-ng.org/documentation.html" target="_blank" rel="noopener">Documentação oficial do aircrack-ng</a> — referência técnica do conjunto de ferramentas padrão da indústria para auditoria Wi-Fi.</li>
-      <li><a href="https://www.wireshark.org/docs/" target="_blank" rel="noopener">Documentação do Wireshark</a> — análise de tráfego de rede.</li>
-      <li><a href="https://www.comptia.org/certifications/security" target="_blank" rel="noopener">CompTIA Security+</a> — certificação introdutória de segurança da informação.</li>
-      <li><a href="https://www.offsec.com/courses/pen-200/" target="_blank" rel="noopener">OSCP (Offensive Security)</a> — certificação prática de pentest, referência na área.</li>
-      <li><a href="https://owasp.org/" target="_blank" rel="noopener">OWASP</a> — projeto aberto de segurança de aplicações, boas práticas gerais.</li>
+  <section class="secao faixa" id="recursos">
+    <h2>Para continuar estudando</h2>
+    <ul class="recursos">
+      <li><a href="https://tryhackme.com/">TryHackMe</a><br>Laboratórios guiados, do básico ao avançado.</li>
+      <li><a href="https://www.hackthebox.com/">Hack The Box</a><br>Pentest prático em ambiente legal e isolado.</li>
+      <li><a href="https://www.aircrack-ng.org/documentation.html">Documentação do aircrack-ng</a><br>Referência das ferramentas de auditoria Wi-Fi.</li>
+      <li><a href="https://www.wireshark.org/docs/">Documentação do Wireshark</a><br>Análise de tráfego, para ver os protocolos na prática.</li>
+      <li><a href="https://www.comptia.org/certifications/security">CompTIA Security+</a><br>Certificação introdutória de segurança.</li>
+      <li><a href="https://www.offsec.com/courses/pen-200/">OSCP</a><br>Certificação prática de pentest.</li>
+      <li><a href="https://owasp.org/">OWASP</a><br>Boas práticas de segurança de aplicações.</li>
+      <li><a href="https://www.wi-fi.org/discover-wi-fi/security">Wi-Fi Alliance</a><br>Material oficial sobre WPA2, WPA3 e WPS.</li>
     </ul>
-  </section>
-
-  <section id="etica" class="section">
-    <h2>Uso ético</h2>
-    <p>
-      Este material é destinado exclusivamente a fins educacionais e à
-      auditoria de redes sobre as quais você tem autorização explícita
-      (a sua própria rede, ou uma rede de teste em ambiente controlado).
-      Usar essas técnicas contra redes de terceiros sem autorização é
-      ilegal na maioria das jurisdições. Os autores deste projeto não se
-      responsabilizam pelo uso indevido do conteúdo aqui apresentado.
-    </p>
   </section>
 
 </main>
 
-<footer>
-  <p>WiFiSec Edu — projeto de código aberto para estudo de cibersegurança.</p>
-  <p><a href="https://github.com/" id="repo-link-2" target="_blank" rel="noopener">Ver no GitHub</a></p>
+<footer class="rodape faixa">
+  <img src="img/icone.svg" width="40" height="40" alt="">
+  <p>WifiSec, projeto aberto para estudar segurança de redes Wi-Fi.</p>
+  <a href="https://github.com/lucasrennok/wifi-edu-app">Código no GitHub</a>
+  <a href="https://github.com/lucasrennok/wifi-edu-app/issues">Relatar um problema</a>
 </footer>
 
 <script src="js/main.js"></script>
