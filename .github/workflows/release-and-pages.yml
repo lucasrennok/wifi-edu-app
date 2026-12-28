@@ -34,40 +34,6 @@ jobs:
         with:
           gradle-version: "8.7"
 
-      - name: Ensure launcher mipmap icons exist
-        run: |
-          if [ ! -d app/src/main/res/mipmap-mdpi ]; then
-            python3 - <<'PY'
-          import os, zlib, struct
-
-          def png_1x1():
-              sig = b'\x89PNG\r\n\x1a\n'
-              ihdr = struct.pack('>IIBBBBB', 1, 1, 8, 2, 0, 0, 0)
-              ihdr_crc = struct.pack('>I', zlib.crc32(b'IHDR' + ihdr) & 0xffffffff)
-              raw = b'\x00\x1e\x88\xe5'
-              idat = zlib.compress(raw)
-              idat_crc = struct.pack('>I', zlib.crc32(b'IDAT' + idat) & 0xffffffff)
-              iend_crc = struct.pack('>I', zlib.crc32(b'IEND') & 0xffffffff)
-              return (
-                  sig
-                  + struct.pack('>I', len(ihdr)) + b'IHDR' + ihdr + ihdr_crc
-                  + struct.pack('>I', len(idat)) + b'IDAT' + idat + idat_crc
-                  + struct.pack('>I', 0) + b'IEND' + iend_crc
-              )
-
-          png = png_1x1()
-          for d in [
-              'mipmap-mdpi', 'mipmap-hdpi', 'mipmap-xhdpi',
-              'mipmap-xxhdpi', 'mipmap-xxxhdpi'
-          ]:
-              path = os.path.join('app/src/main/res', d)
-              os.makedirs(path, exist_ok=True)
-              for name in ('ic_launcher.png', 'ic_launcher_round.png'):
-                  with open(os.path.join(path, name), 'wb') as f:
-                      f.write(png)
-          PY
-          fi
-
       - name: Build Debug APK
         run: |
           if [ -f gradle/wrapper/gradle-wrapper.jar ]; then
@@ -79,7 +45,7 @@ jobs:
       - name: Upload APK artifact
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
         with:
-          name: wifi-edu-app-debug
+          name: wifisec-debug
           path: app/build/outputs/apk/debug/app-debug.apk
 
       - name: Publish APK to GitHub Release
